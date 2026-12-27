@@ -1,6 +1,6 @@
 # Icynigma.ai — Android & Web AI Platform
 
-**Icynigma.ai** (`applicationId = com.aistudio.icynigma.rxk9qv`, `namespace = com.example`) is a Kotlin + Jetpack Compose (Material 3) Android AI platform paired with a cross-device React 19 + Vite 6 + Tailwind CSS v4 Web Edition (`web-app/`). Live web app: **[https://icynigma.co.za/](https://icynigma.co.za/)** (GitHub Pages custom domain; `icynigma.github.io/Icynigma.ai-LABS/` redirects here). It combines a 5-tab adaptive workspace, hybrid local/cloud/offline AI routing, full-duplex voice & CameraX vision, saved Room prompt templates, Firebase Firestore cloud restore & batched sync, speech synthesis tuning, and an integrated Linux Terminal workspace (`terminal`).
+**Icynigma.ai** (`applicationId = com.aistudio.icynigma.rxk9qv`, `namespace = com.example`) is a Kotlin + Jetpack Compose (Material 3) Android AI platform paired with a cross-device React 19 + Vite 6 + Tailwind CSS v4 Web Edition (`web-app/`). Live web app: **[https://icynigma.github.io/Icynigma.ai-LABS/](https://icynigma.github.io/Icynigma.ai-LABS/)** (GitHub Pages). It combines a 5-tab adaptive workspace, hybrid local/cloud/offline AI routing, full-duplex voice & CameraX vision, saved Room prompt templates, Firebase Firestore cloud restore & batched sync, speech synthesis tuning, and an integrated Linux Terminal workspace (`terminal`).
 
 ---
 
