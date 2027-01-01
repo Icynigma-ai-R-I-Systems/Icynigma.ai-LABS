@@ -1,7 +1,7 @@
 {
   "name": "icynigma-ai-web",
   "private": true,
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Icynigma.ai Web Workspace — Adaptive AI Companion, Universal API Hub, Live 3D Avatar, Per-User Memory & Linux Terminal",
   "type": "module",
   "scripts": {
