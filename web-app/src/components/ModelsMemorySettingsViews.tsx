@@ -81,7 +81,14 @@ export const ModelsView: React.FC<{
               AI Models & Local Server Connection
             </h2>
             <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
-              Connect your local Ollama server, llama-server, or drop-in API provider.
+              Optional Ollama/llama-server connection · Cloud and zero-key fallbacks stay available.
+            </p>
+            <p className="text-[11px] mt-1" style={{ color: discoveredModels.length > 0 ? "var(--positive)" : "var(--text-muted)" }}>
+              {isScanning
+                ? "Checking local server..."
+                : discoveredModels.length > 0
+                  ? `Ollama connected · ${discoveredModels.length} model${discoveredModels.length === 1 ? "" : "s"} available`
+                  : "Ollama not detected · Cloud routing remains active"}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">

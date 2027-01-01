@@ -140,6 +140,22 @@ export const App: React.FC = () => {
 
   useEffect(() => subscribeBrowserVoices(setAvailableVoices), []);
 
+  useEffect(() => {
+    let cancelled = false;
+    const timeout = window.setTimeout(async () => {
+      setIsScanningOllama(true);
+      const found = await probeOllamaModels(prefs.ollamaBaseUrl);
+      if (!cancelled) {
+        setDiscoveredModels(found);
+        setIsScanningOllama(false);
+      }
+    }, 250);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timeout);
+    };
+  }, [prefs.ollamaBaseUrl]);
+
   const updatePrefs = (patch: Partial<AppPreferences>) => {
     setPrefs((prev) => ({ ...prev, ...patch }));
   };
