@@ -30,6 +30,8 @@
 
 A React 19 + Vite 6 + Tailwind CSS v4 counterpart designed for mobile Safari/Chrome, tablets, and desktop browsers (`100dvh`, `viewport-fit=cover`, safe-area insets, anti-zoom `16px` mobile inputs, adaptive multi-column grids, IndexedDB persistence, Web Speech rate/pitch/voice picker & test playback, and WebRTC webcam telemetry).
 
+Current release: **Android 1.3.0** · **Web 2.2.0**. See the [release notes](docs/RELEASE_NOTES_v1.3.0_v2.2.0.md) for provider requirements, offline GGUF limitations, and identity changes.
+
 ```bash
 # Verify & build Web App Edition
 npm --prefix web-app install
