@@ -71,6 +71,22 @@ open class FreeCloudLlmClient {
                     emptyMap()
                 )
             }
+            CloudLlmProvider.GITHUB_MODELS_FREE -> {
+                if (apiKey.isBlank()) throw IllegalStateException("GitHub Models PAT not configured.")
+                Triple(
+                    "https://models.github.ai/inference/chat/completions",
+                    modelId,
+                    mapOf("Authorization" to "Bearer ${apiKey.trim()}")
+                )
+            }
+            CloudLlmProvider.HUGGINGFACE_FREE -> {
+                if (apiKey.isBlank()) throw IllegalStateException("Hugging Face API token not configured.")
+                Triple(
+                    "https://router.huggingface.co/v1/chat/completions",
+                    modelId,
+                    mapOf("Authorization" to "Bearer ${apiKey.trim()}")
+                )
+            }
             CloudLlmProvider.FIREBASE_GEMINI -> {
                 throw IllegalArgumentException("Firebase Gemini uses GeminiFallbackClient.")
             }

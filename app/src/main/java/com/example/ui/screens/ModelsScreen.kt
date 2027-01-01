@@ -473,6 +473,8 @@ fun ModelsScreen(
                 val hasOptionalKey = when (preset.provider) {
                     com.example.domain.CloudLlmProvider.OPENROUTER_FREE -> UniversalCatalog.resolveOpenRouterKey(state.preferences).isNotBlank()
                     com.example.domain.CloudLlmProvider.GROQ_FREE -> UniversalCatalog.resolveGroqKey(state.preferences).isNotBlank()
+                    com.example.domain.CloudLlmProvider.GITHUB_MODELS_FREE -> state.preferences.githubModelsApiKey.isNotBlank()
+                    com.example.domain.CloudLlmProvider.HUGGINGFACE_FREE -> UniversalCatalog.resolveHuggingFaceKey(state.preferences).isNotBlank()
                     else -> true
                 }
 

@@ -46,6 +46,7 @@ object UniversalCatalog {
         UniversalProviderSpec("mistral", "Mistral", "mistral-small-latest", "api.mistral.ai/v1", "Mistral AI fast reasoning & chat API"),
         UniversalProviderSpec("deepseek", "DeepSeek", "deepseek-chat", "api.deepseek.com", "DeepSeek V3 / R1 API"),
         UniversalProviderSpec("huggingface", "Hugging Face", "Qwen/Qwen2.5-72B-Instruct", "router.huggingface.co/v1", "Hugging Face Inference Router API"),
+        UniversalProviderSpec("github_models", "GitHub Models", "openai/gpt-4o-mini", "models.github.ai/inference", "Free-tier GitHub Models with a GitHub PAT"),
         UniversalProviderSpec("openrouter", "OpenRouter", "deepseek/deepseek-r1:free", "openrouter.ai/api/v1", "Unified gateway across 200+ worker models"),
         UniversalProviderSpec("groq", "Groq", "llama-3.3-70b-versatile", "api.groq.com/openai/v1", "Ultra-fast LPU inference API"),
         UniversalProviderSpec("custom", "Custom / llama-server", "local-gguf", "Custom OpenAI Base URL", "Drop in any website API URL or local llama-server endpoint")
@@ -147,6 +148,9 @@ object UniversalCatalog {
             sanitizeSecret(runCatching { com.example.BuildConfig.HUGGINGFACE_API_KEY }.getOrDefault(""))
         }
 
+    internal fun resolveGitHubModelsKey(prefs: AppPreferences): String =
+        sanitizeSecret(prefs.githubModelsApiKey)
+
     internal fun resolveOpenRouterKey(prefs: AppPreferences): String =
         sanitizeSecret(prefs.openRouterApiKey).ifBlank {
             sanitizeSecret(runCatching { com.example.BuildConfig.OPENROUTER_API_KEY }.getOrDefault(""))
@@ -189,6 +193,7 @@ object UniversalCatalog {
             resolveMistralKey(prefs).isNotBlank() ||
             resolveDeepSeekKey(prefs).isNotBlank() ||
             resolveHuggingFaceKey(prefs).isNotBlank() ||
+            resolveGitHubModelsKey(prefs).isNotBlank() ||
             resolveOpenRouterKey(prefs).isNotBlank() ||
             resolveGroqKey(prefs).isNotBlank() ||
             hasValidCustomEndpoint(prefs)
@@ -255,7 +260,8 @@ class UniversalLlmClient {
             "opencode",
             "deepseek",
             "mistral",
-            "huggingface"
+            "huggingface",
+            "github_models"
         )
         for (pid in priorityOrder) {
             if (hasCredentialsForProvider(pid, prefs)) {
@@ -275,6 +281,7 @@ class UniversalLlmClient {
             "mistral" -> resolveMistralKey(prefs).isNotBlank()
             "deepseek" -> resolveDeepSeekKey(prefs).isNotBlank()
             "huggingface" -> resolveHuggingFaceKey(prefs).isNotBlank()
+            "github_models" -> resolveGitHubModelsKey(prefs).isNotBlank()
             "openrouter" -> resolveOpenRouterKey(prefs).isNotBlank()
             "groq" -> resolveGroqKey(prefs).isNotBlank()
             "custom" -> UniversalCatalog.hasValidCustomEndpoint(prefs)
@@ -331,6 +338,12 @@ class UniversalLlmClient {
                 endpointUrl = "https://router.huggingface.co/v1/chat/completions",
                 apiKey = resolveHuggingFaceKey(prefs),
                 modelId = preferredModelOverride.ifBlank { "Qwen/Qwen2.5-72B-Instruct" },
+                turns = turns
+            ).collect { emit(it) }
+            "github_models" -> streamOpenAiCompatible(
+                endpointUrl = "https://models.github.ai/inference/chat/completions",
+                apiKey = resolveGitHubModelsKey(prefs),
+                modelId = preferredModelOverride.ifBlank { "openai/gpt-4o-mini" },
                 turns = turns
             ).collect { emit(it) }
             "openrouter" -> streamOpenAiCompatible(

@@ -113,6 +113,8 @@ enum class CloudLlmProvider(val displayName: String) {
     FIREBASE_GEMINI("Firebase AI Logic (No Key)"),
     OPENROUTER_FREE("OpenRouter (:free)"),
     GROQ_FREE("Groq Free Tier"),
+    GITHUB_MODELS_FREE("GitHub Models (Free Tier)"),
+    HUGGINGFACE_FREE("Hugging Face (Free Inference)"),
     POLLINATIONS_FREE("Pollinations Free (No Key)")
 }
 
@@ -240,6 +242,38 @@ object IcynigmaDefaults {
             tierBadge = "Zero-Key • Always-On",
             supportsVision = false,
             requiresOptionalKey = false
+        ),
+        FreeLlmPreset(
+            id = "openai/gpt-4o-mini",
+            title = "GitHub Models GPT-4o mini",
+            provider = CloudLlmProvider.GITHUB_MODELS_FREE,
+            tierBadge = "GitHub Free Tier • Microsoft",
+            supportsVision = false,
+            requiresOptionalKey = true
+        ),
+        FreeLlmPreset(
+            id = "meta/Meta-Llama-3.1-405B-Instruct",
+            title = "GitHub Models Llama 3.1 405B",
+            provider = CloudLlmProvider.GITHUB_MODELS_FREE,
+            tierBadge = "GitHub Free Tier • Open Weights",
+            supportsVision = false,
+            requiresOptionalKey = true
+        ),
+        FreeLlmPreset(
+            id = "meta-llama/Llama-3.3-70B-Instruct",
+            title = "Hugging Face Llama 3.3 70B",
+            provider = CloudLlmProvider.HUGGINGFACE_FREE,
+            tierBadge = "Hugging Face Free Inference",
+            supportsVision = false,
+            requiresOptionalKey = true
+        ),
+        FreeLlmPreset(
+            id = "HuggingFaceH4/zephyr-7b-beta",
+            title = "Hugging Face Zephyr 7B",
+            provider = CloudLlmProvider.HUGGINGFACE_FREE,
+            tierBadge = "Hugging Face Free Inference • Open",
+            supportsVision = false,
+            requiresOptionalKey = true
         ),
         FreeLlmPreset(
             id = "cognitivecomputations/dolphin-mistral-24b-venice-edition:free",

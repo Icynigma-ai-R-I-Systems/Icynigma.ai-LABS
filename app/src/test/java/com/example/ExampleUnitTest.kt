@@ -51,6 +51,8 @@ class ExampleUnitTest {
         assertTrue(IcynigmaDefaults.topFreeCloudModels.any { it.id.contains("qwen/qwen-2.5-7b-instruct") })
         assertTrue(IcynigmaDefaults.topFreeCloudModels.any { it.id.contains("google/gemma-2-9b-instruct") })
         assertTrue(IcynigmaDefaults.topFreeCloudModels.any { it.id.contains("deepseek/deepseek-r1:free") })
+        assertTrue(IcynigmaDefaults.topFreeCloudModels.any { it.id == "openai/gpt-4o-mini" && it.provider == CloudLlmProvider.GITHUB_MODELS_FREE })
+        assertTrue(IcynigmaDefaults.topFreeCloudModels.any { it.id == "meta-llama/Llama-3.3-70B-Instruct" && it.provider == CloudLlmProvider.HUGGINGFACE_FREE })
         assertNotNull(HybridAiRouter.findCloudPreset("meta-llama/meta-llama-3-8b-instruct:free"))
     }
 

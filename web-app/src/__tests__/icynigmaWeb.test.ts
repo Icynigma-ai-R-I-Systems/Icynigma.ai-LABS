@@ -144,6 +144,7 @@ describe("Icynigma.ai Web Edition — Companion, Universal API Hub & Clean-Slate
       "mistral",
       "deepseek",
       "huggingface",
+      "github_models",
       "openrouter",
       "groq",
       "custom"

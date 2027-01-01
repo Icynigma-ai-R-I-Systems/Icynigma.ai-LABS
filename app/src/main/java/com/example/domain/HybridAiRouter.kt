@@ -746,11 +746,16 @@ class HybridAiRouter(
         fun keyFor(provider: CloudLlmProvider): String = when (provider) {
             CloudLlmProvider.OPENROUTER_FREE -> UniversalCatalog.resolveOpenRouterKey(prefs)
             CloudLlmProvider.GROQ_FREE -> UniversalCatalog.resolveGroqKey(prefs)
+            CloudLlmProvider.GITHUB_MODELS_FREE -> prefs.githubModelsApiKey
+            CloudLlmProvider.HUGGINGFACE_FREE -> UniversalCatalog.resolveHuggingFaceKey(prefs)
             CloudLlmProvider.POLLINATIONS_FREE -> ""
             CloudLlmProvider.FIREBASE_GEMINI -> ""
         }
         fun canCallProvider(preset: FreeLlmPreset, key: String): Boolean = when (preset.provider) {
-            CloudLlmProvider.OPENROUTER_FREE, CloudLlmProvider.GROQ_FREE -> key.isNotBlank()
+            CloudLlmProvider.OPENROUTER_FREE,
+            CloudLlmProvider.GROQ_FREE,
+            CloudLlmProvider.GITHUB_MODELS_FREE,
+            CloudLlmProvider.HUGGINGFACE_FREE -> key.isNotBlank()
             CloudLlmProvider.POLLINATIONS_FREE -> true
             CloudLlmProvider.FIREBASE_GEMINI -> false
         }

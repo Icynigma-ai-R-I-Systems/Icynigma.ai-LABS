@@ -387,6 +387,18 @@ export async function callUniversalProvider(opts: {
             providerLabel: "Hugging Face"
           })
         : null;
+    case "github_models":
+      return prefs.githubModelsApiKey.trim()
+        ? callOpenAiCompatible({
+            url: "https://models.github.ai/inference/chat/completions",
+            apiKey: prefs.githubModelsApiKey,
+            model: defaultModel,
+            systemPrompt,
+            history,
+            prompt,
+            providerLabel: "GitHub Models"
+          })
+        : null;
     case "openrouter":
       return prefs.openRouterApiKey.trim()
         ? callOpenAiCompatible({
@@ -514,6 +526,7 @@ export async function routeWebChatPrompt(opts: {
       ...(sanitizeApiKey(prefs.mistralApiKey) ? (["mistral"] as const) : []),
       ...(sanitizeApiKey(prefs.deepSeekApiKey) ? (["deepseek"] as const) : []),
       ...(sanitizeApiKey(prefs.huggingFaceApiKey) ? (["huggingface"] as const) : []),
+      ...(sanitizeApiKey(prefs.githubModelsApiKey) ? (["github_models"] as const) : []),
       ...(sanitizeApiKey(prefs.openRouterApiKey) ? (["openrouter"] as const) : []),
       ...(sanitizeApiKey(prefs.groqApiKey) ? (["groq"] as const) : [])
     ];
