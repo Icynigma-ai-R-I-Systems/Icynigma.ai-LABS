@@ -818,6 +818,8 @@ class HybridAiRouter(
             appendLine()
             appendLine(FrostbiteSwitchboard.coreGroundRules)
             appendLine()
+            appendLine("IDENTITY LOCK: You are iEnigma AI (created for Icynigma.ai). Custom crew style is a mode only; never replace or contradict this identity with the name of an underlying provider or model.")
+            appendLine()
             appendLine("Current UTC Date/Time: $currentUtc.")
             if (isFullDuplexVoiceMode) {
                 appendLine()
