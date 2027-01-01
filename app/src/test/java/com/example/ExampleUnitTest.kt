@@ -10,6 +10,7 @@ import com.example.domain.FrostbiteStudio
 import com.example.domain.FrostbiteSwitchboard
 import com.example.domain.HybridAiRouter
 import com.example.domain.IcynigmaDefaults
+import com.example.data.local.LociLocalModelManager
 import com.example.voice.AndroidTtsService
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
@@ -51,6 +52,23 @@ class ExampleUnitTest {
         assertTrue(IcynigmaDefaults.topFreeCloudModels.any { it.id.contains("google/gemma-2-9b-instruct") })
         assertTrue(IcynigmaDefaults.topFreeCloudModels.any { it.id.contains("deepseek/deepseek-r1:free") })
         assertNotNull(HybridAiRouter.findCloudPreset("meta-llama/meta-llama-3-8b-instruct:free"))
+    }
+
+    @Test
+    fun lociCatalog_containsFreeUncensoredAndOfficialOfflineRepositories() {
+        val catalog = LociLocalModelManager.defaultInomokgokoCatalog
+        val dolphin = catalog.firstOrNull { it.id == "cognitivecomputations/dolphin3.0-llama3.1" }
+        val mistral = catalog.firstOrNull { it.id == "thebloke/dolphin-mistral-7b-v0.2" }
+        val qwen = catalog.firstOrNull { it.id == "qwen/qwen2.5-7b-instruct" }
+
+        assertNotNull(dolphin)
+        assertNotNull(mistral)
+        assertNotNull(qwen)
+        assertTrue(dolphin!!.downloadUrl.startsWith("https://huggingface.co/"))
+        assertTrue(dolphin.downloadUrl.endsWith(".gguf"))
+        assertTrue(dolphin.sourceRepositoryUrl.contains("Dolphin3.0"))
+        assertTrue(mistral!!.title.contains("Uncensored"))
+        assertTrue(qwen!!.downloadUrl.endsWith(".gguf"))
     }
 
     @Test

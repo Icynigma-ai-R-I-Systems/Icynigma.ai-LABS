@@ -155,6 +155,13 @@ export const FREE_OPEN_MODELS: FreeOpenModelSpec[] = [
     requiresKey: false
   },
   {
+    id: "dolphin3:latest",
+    title: "Dolphin 3.0 Llama 3.1 (Ollama)",
+    provider: "ollama",
+    badge: "Local • Uncensored • 8B",
+    requiresKey: false
+  },
+  {
     id: "dolphin-llama3:latest",
     title: "Dolphin Llama 3 (Ollama)",
     provider: "ollama",
