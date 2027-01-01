@@ -1,5 +1,5 @@
 import "fake-indexeddb/auto";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { IcynigmaCoreStore } from "../storage/indexedDbStores";
 import {
   SILENT_UNAVAILABLE_MESSAGE,
@@ -85,6 +85,47 @@ describe("Icynigma.ai Web Edition — Companion, Universal API Hub & Clean-Slate
       });
       expect(res.reply).toBe(SILENT_UNAVAILABLE_MESSAGE);
     } finally {
+      await core.close();
+    }
+  });
+
+  it("falls back to cloud routing when Ollama is unavailable", async () => {
+    const suffix = `${Date.now()}_${Math.random()}`;
+    const core = new IcynigmaCoreStore(`core_ollama_fallback_${suffix}`);
+    const fetchMock = vi.fn(async (input: string | URL | Request) => {
+      const url = String(input);
+      if (url.includes("/api/chat")) {
+        return new Response("Ollama unavailable", { status: 503 });
+      }
+      if (url === "https://text.pollinations.ai/openai") {
+        return new Response(JSON.stringify({
+          choices: [{ message: { content: "Cloud fallback reply" } }]
+        }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      throw new Error(`Unexpected fetch: ${url}`);
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    try {
+      await core.ensureSeedData("guest");
+      const res = await routeWebChatPrompt({
+        prompt: "Hello",
+        threadId: 1,
+        history: [],
+        prefs: {
+          ...DEFAULT_PREFERENCES,
+          selectedModelId: "llama3.2:latest",
+          ollamaBaseUrl: "http://127.0.0.1:11434"
+        },
+        coreStore: core
+      });
+      expect(res.reply).toBe("Cloud fallback reply");
+      expect(res.providerTag).toContain("iEnigma AI");
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://127.0.0.1:11434/api/chat",
+        expect.objectContaining({ method: "POST" })
+      );
+    } finally {
+      vi.unstubAllGlobals();
       await core.close();
     }
   });
