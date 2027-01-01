@@ -1,6 +1,6 @@
 # Icynigma.ai — Android & Web AI Platform
 
-**Icynigma.ai** (`applicationId = com.aistudio.icynigma.rxk9qv`, `namespace = com.example`) is a Kotlin + Jetpack Compose (Material 3) Android AI platform paired with a cross-device React 19 + Vite 6 + Tailwind CSS v4 Web Edition (`web-app/`). Live web app: **[https://icynigma.github.io/Icynigma.ai-LABS/](https://icynigma.github.io/Icynigma.ai-LABS/)** (GitHub Pages). It combines a 5-tab adaptive workspace, hybrid local/cloud/offline AI routing, full-duplex voice & CameraX vision, saved Room prompt templates, Firebase Firestore cloud restore & batched sync, speech synthesis tuning, and an integrated Linux Terminal workspace (`terminal`).
+**Icynigma.ai** (`applicationId = com.aistudio.icynigma.rxk9qv`, `namespace = com.example`) is a Kotlin + Jetpack Compose (Material 3) Android AI platform paired with a cross-device React 19 + Vite 6 + Tailwind CSS v4 Web Edition (`web-app/`). Live web app: **[https://icynigma-ai-r-i-systems.github.io/Icynigma.ai-LABS/](https://icynigma-ai-r-i-systems.github.io/Icynigma.ai-LABS/)** (GitHub Pages). It combines a 5-tab adaptive workspace, hybrid local/cloud/offline AI routing, full-duplex voice & CameraX vision, saved Room prompt templates, Firebase Firestore cloud restore & batched sync, speech synthesis tuning, and an integrated Linux Terminal workspace (`terminal`).
 
 ---
 
@@ -9,7 +9,7 @@
 1. **Adaptive 5-Tab Workspace (Mobile & Tablet/Desktop Multi-Column)**
    - **Chat**: Multi-thread conversations, 5-Mind R.I Crew Switchboard (`/oracle`, `/rogue`, `/forge`, `/eye`, `/pulse`, `/auto`, `/council`), swipeable **Saved Prompt Templates** bottom sheet (presets + custom create/edit/delete backed offline in Room), in-bar adaptive idle animations, Studio math (`/bpm`, `/key`, `/tap`), attachments, and CameraX snapshot analysis.
    - **Live**: `NIGMA-01` turn-based voice loop and `FLOW DUPLX` full-duplex mode with hands-free barge-in, 32-band RMS audio frequency visualizer, CameraX vision luma telemetry, and `FaceEvolutionEngine` custom AI portrait generation.
-   - **Models**: Zero-URL Ollama discovery (Cloud / LAN / Localhost), Free Cloud LLMs (Firebase AI Logic Gemini via App Check, Pollinations, OpenRouter `:free`, Groq Free), Universal Drop-In API Hub, and local **Loci** `.gguf` model catalog & offline runtime. Responsive 2-column grid on tablets and wide displays.
+   - **Models**: Zero-URL Ollama discovery (Cloud / LAN / Localhost), free online models from Pollinations, GitHub Models, Hugging Face, OpenRouter `:free`, and Groq; local uncensored Dolphin GGUF options, Qwen GGUF, and the Universal Drop-In API Hub. Responsive 2-column grid on tablets and wide displays.
    - **Memory**: Account-isolated **Vault** pinned facts (`memory_facts`) and thread-scoped **AI Session Memories** (`ai_session_memories`), starting clean-slate per profile with organic preference extraction.
    - **Settings**: 4 **Liquid Glass 3D** theme presets + **Icynigma Hacker** CLI mode (5-tap unlock), **Speech Synthesis** controls (rate `0.6x–2.0x`, pitch `0.7x–1.4x`, system voice picker, `Reset 1.0x`, `Test Voice / Stop`), **Firebase Cloud & AI Logic** (Google Sign-In, automatic restore-on-sign-in, manual `Restore` & `Sync` buttons), Universal Drop-In API Hub, Tor SOCKS5 routing toggle, and MCP/REST tool connectors.
 
