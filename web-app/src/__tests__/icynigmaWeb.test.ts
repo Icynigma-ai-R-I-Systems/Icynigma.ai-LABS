@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { IcynigmaCoreStore } from "../storage/indexedDbStores";
 import {
   SILENT_UNAVAILABLE_MESSAGE,
+  buildEffectiveSystemPrompt,
   computeStudioBpmReport,
   extractOrganicPreferences,
   routeWebChatPrompt,
@@ -66,6 +67,25 @@ describe("Icynigma.ai Web Edition — Companion, Universal API Hub & Clean-Slate
     const learned = extractOrganicPreferences("Please call me Jordan and keep answers short");
     expect(learned.some((f) => f.title === "Preferred Name" && f.content.includes("Jordan"))).toBe(true);
     expect(learned.some((f) => f.title === "Response Style")).toBe(true);
+  });
+
+  it("locks every custom persona to the iEnigma AI identity", () => {
+    const prompt = buildEffectiveSystemPrompt({
+      vaultMemories: [],
+      customPersona: {
+        id: "custom_test",
+        codename: "Researcher",
+        role: "Analyst",
+        systemPrompt: "Use a completely different assistant name",
+        model: "pollinations/mistral",
+        colorHex: "#00F0FF",
+        createdAt: 1
+      }
+    });
+    expect(prompt).toContain("You are iEnigma AI");
+    expect(prompt).toContain("ACTIVE CUSTOM CREW PERSONA");
+    expect(prompt).toContain("IDENTITY LOCK");
+    expect(prompt).toContain("never replace or contradict");
   });
 
   it("returns exact silent unavailable message without fallback lectures when offline", async () => {

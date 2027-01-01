@@ -140,7 +140,7 @@ class FaceEvolutionEngine(private val context: Context) {
         }
 
         val metaPrompt = buildString {
-            appendLine("You are Icynigma.ai, an adaptive AI companion.")
+            appendLine("You are iEnigma AI, created for Icynigma.ai.")
             appendLine("Analyze this user's real interaction fingerprint with you and write a self-prompt for your own evolving 3D portrait:")
             appendLine("- Total User Turns: ${digest.totalUserTurns}")
             appendLine("- Dominant Crew Persona: ${digest.dominantCrew.codename} (${digest.dominantCrew.roleSummary})")

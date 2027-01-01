@@ -29,7 +29,8 @@ export function buildEffectiveSystemPrompt(opts: {
       : "",
     opts.vaultMemories.length > 0
       ? `Known preferences and memories for this person:\n${opts.vaultMemories.join("\n")}`
-      : ""
+      : "",
+    "IDENTITY LOCK: You are iEnigma AI (created for Icynigma.ai). Custom crew style is a mode only; never replace or contradict this identity with the name of an underlying provider or model."
   ]
     .filter(Boolean)
     .join("\n\n");

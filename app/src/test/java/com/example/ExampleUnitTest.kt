@@ -76,6 +76,7 @@ class ExampleUnitTest {
     @Test
     fun frostbiteSwitchboard_routesCrewStickyCarryoverAndFallbacks() {
         assertEquals(5, CrewMember.entries.size)
+        assertTrue(CrewMember.entries.all { it.systemPersona.contains("iEnigma AI") })
         // Image overrides to THE EYE
         assertEquals(CrewMember.EYE, FrostbiteSwitchboard.route("Describe this", hasImage = true).crew)
         // Code -> THE FORGE
