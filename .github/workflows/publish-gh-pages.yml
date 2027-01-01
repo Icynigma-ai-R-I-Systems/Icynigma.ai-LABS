@@ -1,0 +1,46 @@
+name: Publish Verified GitHub Page
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: "gh-pages-publish"
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+          cache-dependency-path: web-app/package-lock.json
+
+      - name: Install dependencies
+        run: npm --prefix web-app ci
+
+      - name: Lint and test
+        run: |
+          npm --prefix web-app run lint
+          npm --prefix web-app test
+
+      - name: Build verified web app
+        run: npm --prefix web-app run build
+
+      - name: Publish gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./web-app/dist
+          publish_branch: gh-pages
+          force_orphan: true
