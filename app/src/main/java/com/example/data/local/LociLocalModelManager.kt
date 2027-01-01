@@ -423,6 +423,45 @@ class LociLocalModelManager(private val context: Context) {
                 isInomokgokoDefault = false,
                 crewCodename = "FALLBACK",
                 contextLength = 16384
+            ),
+            LociLocalModelSpec(
+                id = "cognitivecomputations/dolphin3.0-llama3.1",
+                title = "Dolphin 3.0 Llama 3.1 8B (Uncensored)",
+                filename = "Dolphin3.0-Llama3.1-8B-Q4_K_M.gguf",
+                quantization = "Q4_K_M",
+                estimatedSizeLabel = "4.9 GB",
+                minRamMb = 6144L,
+                downloadUrl = "https://huggingface.co/bartowski/Dolphin3.0-Llama3.1-8B-GGUF/resolve/main/Dolphin3.0-Llama3.1-8B-Q4_K_M.gguf",
+                sourceRepositoryUrl = "https://huggingface.co/bartowski/Dolphin3.0-Llama3.1-8B-GGUF",
+                isInomokgokoDefault = false,
+                crewCodename = "DOLPHIN / UNRESTRICTED",
+                contextLength = 32768
+            ),
+            LociLocalModelSpec(
+                id = "thebloke/dolphin-mistral-7b-v0.2",
+                title = "Dolphin Mistral 7B v0.2 (Uncensored)",
+                filename = "dolphin-mistral-7b-v0.2.Q4_K_M.gguf",
+                quantization = "Q4_K_M",
+                estimatedSizeLabel = "4.1 GB",
+                minRamMb = 6144L,
+                downloadUrl = "https://huggingface.co/TheBloke/dolphin-mistral-7b-v0.2-GGUF/resolve/main/dolphin-mistral-7b-v0.2.Q4_K_M.gguf",
+                sourceRepositoryUrl = "https://huggingface.co/TheBloke/dolphin-mistral-7b-v0.2-GGUF",
+                isInomokgokoDefault = false,
+                crewCodename = "DOLPHIN / CHAT",
+                contextLength = 32768
+            ),
+            LociLocalModelSpec(
+                id = "qwen/qwen2.5-7b-instruct",
+                title = "Qwen 2.5 7B Instruct (Offline)",
+                filename = "qwen2.5-7b-instruct-q4_k_m.gguf",
+                quantization = "Q4_K_M",
+                estimatedSizeLabel = "4.4 GB",
+                minRamMb = 6144L,
+                downloadUrl = "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF/resolve/main/qwen2.5-7b-instruct-q4_k_m.gguf",
+                sourceRepositoryUrl = "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct-GGUF",
+                isInomokgokoDefault = false,
+                crewCodename = "QWEN / GENERAL",
+                contextLength = 32768
             )
         )
 

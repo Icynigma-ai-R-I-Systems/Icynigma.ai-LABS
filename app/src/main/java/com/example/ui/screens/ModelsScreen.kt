@@ -45,6 +45,7 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -679,6 +680,7 @@ fun ModelsScreen(
                 val isLoaded = item.status == LociModelStatus.LOADED
                 val isDownloading = item.status == LociModelStatus.DOWNLOADING
                 val isOnDisk = item.localFilePath != null
+                val uriHandler = LocalUriHandler.current
 
                 Surface(
                     color = if (isLoaded) primaryColor.copy(alpha = 0.14f) else surfaceVariantColor,
@@ -734,6 +736,18 @@ fun ModelsScreen(
                                     style = MaterialTheme.typography.labelSmall,
                                     color = if (isLoaded || isOnDisk) positiveColor else onSurfaceVariantColor
                                 )
+                                if (item.spec.sourceRepositoryUrl.isNotBlank()) {
+                                    Text(
+                                        text = "Model repo: ${item.spec.sourceRepositoryUrl.substringAfter("://")}",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = primaryColor,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.clickable {
+                                            uriHandler.openUri(item.spec.sourceRepositoryUrl)
+                                        }
+                                    )
+                                }
                             }
 
                             Row(
