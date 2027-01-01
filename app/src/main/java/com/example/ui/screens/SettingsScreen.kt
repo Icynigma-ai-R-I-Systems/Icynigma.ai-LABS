@@ -158,11 +158,12 @@ fun SettingsScreen(
         mistralKey: String,
         deepSeekKey: String,
         huggingFaceKey: String,
+        githubModelsKey: String,
         openRouterKey: String,
         customBaseUrl: String,
         customKey: String,
         customModel: String
-    ) -> Unit = { _, _, _, _, _, _, _, _, _, _, _, _ -> },
+    ) -> Unit = { _, _, _, _, _, _, _, _, _, _, _, _, _ -> },
     onAddRecommendedMcp: (name: String, url: String, tools: String) -> Unit = { _, _, _ -> },
     onOpenTerminal: () -> Unit = {},
     onOpenWorkflows: () -> Unit = {},
@@ -232,6 +233,9 @@ fun SettingsScreen(
     }
     var huggingFaceKeyInput by remember(state.preferences.huggingFaceApiKey) {
         mutableStateOf(state.preferences.huggingFaceApiKey)
+    }
+    var githubModelsKeyInput by remember(state.preferences.githubModelsApiKey) {
+        mutableStateOf(state.preferences.githubModelsApiKey)
     }
     var customBaseUrlInput by remember(state.preferences.customApiBaseUrl) {
         mutableStateOf(state.preferences.customApiBaseUrl)
@@ -878,6 +882,15 @@ fun SettingsScreen(
                                 colors = fieldColors,
                                 modifier = Modifier.fillMaxWidth().testTag("universal_key_input")
                             )
+                            "github_models" -> OutlinedTextField(
+                                value = githubModelsKeyInput,
+                                onValueChange = { githubModelsKeyInput = it },
+                                label = { Text("GitHub PAT for GitHub Models") },
+                                singleLine = true,
+                                visualTransformation = PasswordVisualTransformation(),
+                                colors = fieldColors,
+                                modifier = Modifier.fillMaxWidth().testTag("universal_key_input")
+                            )
                             "openrouter" -> OutlinedTextField(
                                 value = openRouterKeyInput,
                                 onValueChange = { openRouterKeyInput = it },
@@ -936,6 +949,7 @@ fun SettingsScreen(
                                     mistralKeyInput,
                                     deepSeekKeyInput,
                                     huggingFaceKeyInput,
+                                    githubModelsKeyInput,
                                     openRouterKeyInput,
                                     customBaseUrlInput,
                                     customKeyInput,

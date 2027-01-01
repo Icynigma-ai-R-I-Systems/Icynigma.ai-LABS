@@ -99,7 +99,7 @@ export const PERSONA_COLOR_TAGS: { label: string; hex: string }[] = [
 export interface FreeOpenModelSpec {
   id: string;
   title: string;
-  provider: "pollinations" | "openrouter" | "ollama";
+  provider: "pollinations" | "openrouter" | "ollama" | "github_models" | "huggingface";
   badge: string;
   requiresKey: boolean;
 }
@@ -118,6 +118,27 @@ export const FREE_OPEN_MODELS: FreeOpenModelSpec[] = [
     provider: "pollinations",
     badge: "Zero-Key • Always-On",
     requiresKey: false
+  },
+  {
+    id: "openai/gpt-4o-mini",
+    title: "GitHub Models GPT-4o mini",
+    provider: "github_models",
+    badge: "GitHub PAT • Free-Tier Catalog",
+    requiresKey: true
+  },
+  {
+    id: "meta/Meta-Llama-3.1-405B-Instruct",
+    title: "GitHub Models Llama 3.1 405B",
+    provider: "github_models",
+    badge: "GitHub PAT • Open Weights",
+    requiresKey: true
+  },
+  {
+    id: "meta-llama/Llama-3.3-70B-Instruct",
+    title: "Hugging Face Llama 3.3 70B",
+    provider: "huggingface",
+    badge: "Hugging Face Token • Free Inference",
+    requiresKey: true
   },
   {
     id: "cognitivecomputations/dolphin-mistral-24b-venice-edition:free",
@@ -247,6 +268,7 @@ export type UniversalProviderId =
   | "mistral"
   | "deepseek"
   | "huggingface"
+  | "github_models"
   | "openrouter"
   | "groq"
   | "custom";
@@ -267,6 +289,7 @@ export const UNIVERSAL_API_PROVIDERS: UniversalProviderMeta[] = [
   { id: "mistral", label: "Mistral API", defaultModel: "mistral-small-latest", docsHint: "console.mistral.ai API key" },
   { id: "deepseek", label: "DeepSeek API", defaultModel: "deepseek-chat", docsHint: "platform.deepseek.com API key" },
   { id: "huggingface", label: "Hugging Face API", defaultModel: "meta-llama/Llama-3.3-70B-Instruct", docsHint: "hf.co inference token" },
+  { id: "github_models", label: "GitHub Models", defaultModel: "openai/gpt-4o-mini", docsHint: "GitHub PAT • free-tier model catalog" },
   { id: "openrouter", label: "OpenRouter API", defaultModel: "deepseek/deepseek-r1:free", docsHint: "openrouter.ai key (workers & :free models)" },
   { id: "groq", label: "Groq Cloud", defaultModel: "llama-3.3-70b-versatile", docsHint: "console.groq.com key" },
   { id: "custom", label: "Custom / llama-server / Endpoint", defaultModel: "local-model", docsHint: "Any OpenAI-compatible URL (llama-server, Cloudflare Worker, vLLM)" }
@@ -353,6 +376,7 @@ export interface AppPreferences {
   mistralApiKey: string;
   deepSeekApiKey: string;
   huggingFaceApiKey: string;
+  githubModelsApiKey: string;
   customApiBaseUrl: string;
   customApiKey: string;
   customApiModel: string;
@@ -396,6 +420,7 @@ export const DEFAULT_PREFERENCES: AppPreferences = {
   mistralApiKey: "",
   deepSeekApiKey: "",
   huggingFaceApiKey: "",
+  githubModelsApiKey: "",
   customApiBaseUrl: "",
   customApiKey: "",
   customApiModel: "",

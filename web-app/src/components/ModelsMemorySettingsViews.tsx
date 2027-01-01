@@ -843,7 +843,7 @@ export const SettingsView: React.FC<{
               Drop-In API Provider Hub
             </h3>
             <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
-              Drop in your key from Google AI Studio, ChatGPT, Claude, Claude Code, Open Code, Mistral, DeepSeek, Hugging Face, OpenRouter, or any custom endpoint.
+              Drop in your key from Google AI Studio, ChatGPT, Claude, Claude Code, Open Code, Mistral, DeepSeek, Hugging Face, GitHub Models, OpenRouter, or any custom endpoint.
             </p>
           </div>
         </div>
@@ -924,6 +924,14 @@ export const SettingsView: React.FC<{
             value={prefs.huggingFaceApiKey}
             onChange={(e) => onUpdatePrefs({ huggingFaceApiKey: e.target.value })}
             placeholder="Hugging Face Token"
+            className="rounded-xl px-3 py-2 text-xs border bg-transparent min-h-[42px]"
+            style={{ borderColor: "var(--border)", color: "var(--text-primary)" }}
+          />
+          <input
+            type="password"
+            value={prefs.githubModelsApiKey}
+            onChange={(e) => onUpdatePrefs({ githubModelsApiKey: e.target.value })}
+            placeholder="GitHub PAT for GitHub Models"
             className="rounded-xl px-3 py-2 text-xs border bg-transparent min-h-[42px]"
             style={{ borderColor: "var(--border)", color: "var(--text-primary)" }}
           />

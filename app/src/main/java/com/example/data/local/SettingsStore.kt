@@ -49,6 +49,7 @@ data class AppPreferences(
     val mistralApiKey: String = "",
     val deepSeekApiKey: String = "",
     val huggingFaceApiKey: String = "",
+    val githubModelsApiKey: String = "",
     val customApiBaseUrl: String = "",
     val customApiKey: String = "",
     val customApiModel: String = "",
@@ -102,6 +103,7 @@ class SettingsStore(private val context: Context) {
         val MISTRAL_API_KEY = stringPreferencesKey("mistral_api_key")
         val DEEPSEEK_API_KEY = stringPreferencesKey("deepseek_api_key")
         val HUGGINGFACE_API_KEY = stringPreferencesKey("huggingface_api_key")
+        val GITHUB_MODELS_API_KEY = stringPreferencesKey("github_models_api_key")
         val CUSTOM_API_BASE_URL = stringPreferencesKey("custom_api_base_url")
         val CUSTOM_API_KEY = stringPreferencesKey("custom_api_key")
         val CUSTOM_API_MODEL = stringPreferencesKey("custom_api_model")
@@ -157,6 +159,7 @@ class SettingsStore(private val context: Context) {
             mistralApiKey = prefs[Keys.MISTRAL_API_KEY] ?: "",
             deepSeekApiKey = prefs[Keys.DEEPSEEK_API_KEY] ?: "",
             huggingFaceApiKey = prefs[Keys.HUGGINGFACE_API_KEY] ?: "",
+            githubModelsApiKey = prefs[Keys.GITHUB_MODELS_API_KEY] ?: "",
             customApiBaseUrl = prefs[Keys.CUSTOM_API_BASE_URL] ?: "",
             customApiKey = prefs[Keys.CUSTOM_API_KEY] ?: "",
             customApiModel = prefs[Keys.CUSTOM_API_MODEL] ?: "",
@@ -355,6 +358,7 @@ class SettingsStore(private val context: Context) {
         mistralApiKey: String,
         deepSeekApiKey: String,
         huggingFaceApiKey: String,
+        githubModelsApiKey: String = "",
         openRouterApiKey: String,
         customApiBaseUrl: String,
         customApiKey: String,
@@ -369,6 +373,7 @@ class SettingsStore(private val context: Context) {
             it[Keys.MISTRAL_API_KEY] = mistralApiKey.trim()
             it[Keys.DEEPSEEK_API_KEY] = deepSeekApiKey.trim()
             it[Keys.HUGGINGFACE_API_KEY] = huggingFaceApiKey.trim()
+            it[Keys.GITHUB_MODELS_API_KEY] = githubModelsApiKey.trim()
             it[Keys.OPENROUTER_API_KEY] = openRouterApiKey.trim()
             it[Keys.CUSTOM_API_BASE_URL] = customApiBaseUrl.trim().trimEnd('/')
             it[Keys.CUSTOM_API_KEY] = customApiKey.trim()

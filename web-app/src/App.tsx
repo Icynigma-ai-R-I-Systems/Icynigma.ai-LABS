@@ -117,6 +117,7 @@ export const App: React.FC = () => {
         mistralApiKey: "",
         deepSeekApiKey: "",
         huggingFaceApiKey: "",
+        githubModelsApiKey: "",
         customApiKey: ""
       };
       localStorage.setItem(PREFS_KEY, JSON.stringify(sanitizedPrefs));
